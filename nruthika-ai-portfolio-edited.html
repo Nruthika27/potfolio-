@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nruthika | Artificial Intelligence Portfolio</title>
+<meta name="description" content="Nruthika's personal portfolio showcasing artificial intelligence, machine learning, responsible AI, computer vision, cybersecurity and IoT projects. Based in London, United Kingdom.">
+<meta property="og:title" content="Nruthika | Artificial Intelligence Portfolio">
+<meta property="og:description" content="Explore eight technical projects, academic research and my journey in Artificial Intelligence.">
+<meta property="og:type" content="website">
+<meta name="author" content="Nruthika Kothmeer">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#faf6f3">
+<style>
+:root{
+--bg:#fcf9f6;
+--card:#fffdfc;
+--ink:#382f42;
+--muted:#706578;
+--purple:#76518e;
+--pink:#a85679;
+--gold:#92682f;
+--lav:#eee5f7;
+--rose:#fbe5ed;
+--sage:#e1efe5;
+--blue:#e3edfa;
+--cream:#fbefd9;
+--line:#e9dfea;
+--shadow:0 15px 40px #68487912;
+--nav:#fcf9f6f2;
+--serif:Georgia,"Times New Roman",serif;
+}
+body.dark{
+--bg:#191522;
+--card:#272132;
+--ink:#fbf3ff;
+--muted:#c8bbd3;
+--purple:#ddbbf6;
+--pink:#f1afcc;
+--gold:#efcb8e;
+--lav:#3e2f51;
+--rose:#492d40;
+--sage:#263f36;
+--blue:#293953;
+--cream:#473a29;
+--line:#493c56;
+--nav:#191522f2;
+--shadow:0 15px 40px #0002;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:16px/1.8 "Segoe UI",Arial,sans-serif;
+transition:background .3s,color .3s;
+overflow-x:hidden;
+}
+::selection{background:#e3c8ef;color:#382f42}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button,a{transition:.25s}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:3px solid var(--purple);outline-offset:4px
+}
+h1,h2,h3,h4,p{margin-top:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2}
+p,li{color:var(--muted)}
+[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:auto;padding:0 28px}
+section{padding:85px 0}
+.center{text-align:center}
+.eyebrow{
+font-size:11px;
+letter-spacing:3px;
+font-weight:700;
+color:var(--purple);
+text-transform:uppercase;
+margin-bottom:15px
+}
+.title{font-size:clamp(36px,5vw,54px);letter-spacing:-1.5px;margin-bottom:18px}
+em{color:var(--purple)}
+.intro{max-width:700px;margin:0 auto 38px}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:25px;
+box-shadow:var(--shadow)
+}
+.lav{background:var(--lav)}
+.rose{background:var(--rose)}
+.sage{background:var(--sage)}
+.blue{background:var(--blue)}
+.cream{background:var(--cream)}
+.divider{text-align:center;color:var(--pink);letter-spacing:15px;opacity:.75}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+border:1px solid var(--purple);
+background:var(--purple);
+color:var(--bg);
+padding:12px 22px;
+border-radius:35px;
+font-weight:600;
+font-size:14px;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 24px #9465b535}
+.outline{background:transparent;color:var(--purple)}
+.outline:hover{background:var(--lav)}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}
+.round{
+width:42px;height:42px;
+border-radius:50%;
+background:var(--card);
+border:1px solid var(--line);
+display:grid;
+place-items:center;
+font-size:19px;
+}
+.round:hover{background:var(--lav);transform:rotate(10deg)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+background:var(--lav);
+color:var(--purple);
+padding:5px 12px;
+border-radius:22px;
+font-size:12px;
+display:inline-block;
+}
+#splash{
+position:fixed;
+inset:0;
+display:grid;
+place-items:center;
+background:var(--bg);
+z-index:1000;
+text-align:center;
+pointer-events:none;
+animation:leave .6s 1.4s forwards;
+}
+#splash strong{
+font:italic 66px var(--serif);
+color:var(--purple);
+}
+#splash p{font-size:11px;letter-spacing:4px}
+.loading{
+width:170px;height:2px;background:var(--lav);
+margin:20px auto;overflow:hidden;
+}
+.loading:after{
+content:"";display:block;height:100%;
+background:var(--purple);animation:load 1.3s forwards
+}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+header{
+position:fixed;
+z-index:100;
+top:0;left:0;right:0;
+background:var(--nav);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line)
+}
+nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+min-height:75px;
+gap:15px;
+}
+.logo{font:italic 29px var(--serif);white-space:nowrap}
+.logo span{color:var(--purple)}
+.links{display:flex;align-items:center;gap:20px}
+.links a{font-size:13px;color:var(--muted)}
+.links a:hover,.links a.active{color:var(--purple);font-weight:600}
+.tools{display:flex;gap:8px}
+#menu{display:none}
+#progress{
+position:absolute;bottom:0;left:0;
+height:3px;width:0;
+background:linear-gradient(90deg,#b994d1,#edaeca,#dab475)
+}
+.hero{
+min-height:96vh;
+display:grid;
+grid-template-columns:1.15fr 1fr;
+align-items:center;
+gap:35px;
+padding:145px 0 85px;
+}
+.pill{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:var(--lav);
+color:var(--purple);
+font-size:12px;
+border-radius:30px;
+padding:8px 16px;
+}
+.dot{width:8px;height:8px;background:#62a47c;border-radius:50%;display:inline-block}
+.hero h1{
+font-size:clamp(58px,7vw,90px);
+line-height:1.1;
+letter-spacing:-3px;
+margin:25px 0;
+}
+.name{
+background:transparent;
+border:0;
+color:var(--purple);
+font:inherit;
+font-style:italic;
+letter-spacing:inherit;
+padding:0;
+position:relative;
+}
+.name:after{
+content:"";position:absolute;bottom:-6px;left:3%;right:2%;
+border-top:2px solid var(--pink);
+height:10px;border-radius:50%;transform:rotate(-3deg)
+}
+.role{
+font:24px/1.5 var(--serif);
+color:var(--purple);
+min-height:62px;
+}
+.cursor{animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:16px;max-width:540px;line-height:1.95}
+.hero-contact{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--purple)}
+.hero-contact a:hover{text-decoration:underline}
+.art{
+position:relative;
+min-height:475px;
+display:grid;
+place-items:center;
+}
+.arch{
+width:min(340px,83%);
+aspect-ratio:.8;
+border-radius:180px 180px 35px 35px;
+background:linear-gradient(145deg,var(--lav),var(--rose),var(--cream));
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+display:grid;
+place-items:center;
+position:relative;
+overflow:hidden;
+}
+.arch:after{
+content:"";position:absolute;inset:12px;
+border:1px solid #aa81b56b;border-radius:inherit;
+}
+.arch svg{width:100%}
+.monogram{fill:var(--purple);font:italic 166px Georgia,serif}
+.float-label{
+position:absolute;
+background:var(--card);
+border:1px solid var(--line);
+padding:12px 18px;
+border-radius:17px;
+font-size:13px;
+box-shadow:var(--shadow);
+animation:float 4s ease-in-out infinite;
+}
+.fl1{top:25%;left:0}
+.fl2{bottom:23%;right:0;animation-delay:-1.5s}
+.fl3{bottom:4%;left:10%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-11px)}}
+.butterfly{
+position:absolute;
+font-size:29px;
+animation:fly 5s infinite;
+pointer-events:none;
+}
+.b1{top:7%;right:11%}
+.b2{top:10%;left:9%;font-size:22px;animation-delay:-2s}
+@keyframes fly{
+0%,100%{transform:translate(0,0) rotate(-15deg)}
+50%{transform:translate(-15px,-18px) rotate(13deg)}
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 15px}
+.stat{text-align:center;border-right:1px solid var(--line);padding:8px}
+.stat:last-child{border:none}
+.stat strong{display:block;font:43px var(--serif);color:var(--purple)}
+.stat small{color:var(--muted);font-size:12px}
+.about{
+display:grid;grid-template-columns:1.2fr 1fr;
+align-items:center;gap:55px;
+}
+.note{
+border:1px solid var(--line);
+background:var(--lav);
+padding:35px;
+border-radius:25px;
+position:relative;
+transform:rotate(1.5deg);
+transition:.3s;
+}
+.note:hover{transform:rotate(0)}
+.tape{
+position:absolute;width:100px;height:28px;
+background:#dfbc9480;top:-13px;left:calc(50% - 50px);
+transform:rotate(-5deg)
+}
+.note h3{font-size:29px}
+.note-row{
+display:flex;justify-content:space-between;
+gap:20px;padding:13px 0;border-bottom:1px dashed #aa84b868;
+font-size:14px
+}
+.note-row span{color:var(--muted)}
+.note-row b{text-align:right;font-weight:500}
+.signature{font:italic 30px var(--serif);color:var(--purple);margin:20px 0 0}
+.quote{
+font:italic 22px/1.6 var(--serif);
+border-left:2px solid var(--pink);
+padding:10px 20px;
+margin:25px 0;
+color:var(--purple)
+}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.skill,.project,.achievement{transition:.3s}
+.skill:hover,.project:hover,.achievement:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 45px #77508d20;
+}
+.skill{padding:25px;text-align:left}
+.icon{
+display:grid;
+place-items:center;
+width:53px;height:53px;
+border-radius:16px;
+font-size:25px;
+margin-bottom:17px;
+}
+.skill h3{font-size:24px;margin-bottom:17px}
+.skill p{font-size:14px;margin-bottom:0}
+.skill .tags{margin-bottom:15px}
+.arsenal-filters{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin:0 0 30px;
+}
+.arsenal-filter{
+border:1px solid var(--line);
+background:var(--card);
+color:var(--muted);
+border-radius:30px;
+padding:9px 17px;
+font-size:13px;
+}
+.arsenal-filter:hover,
+.arsenal-filter.active{
+background:var(--purple);
+color:var(--bg);
+border-color:var(--purple);
+}
+.arsenal-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:18px;
+}
+.arsenal-item{
+padding:21px;
+}
+.arsenal-item h3{
+font:600 15px/1.4 "Segoe UI",Arial,sans-serif;
+margin:0 0 12px;
+}
+.arsenal-level{
+display:flex;
+justify-content:space-between;
+gap:12px;
+color:var(--muted);
+font-size:12px;
+margin-bottom:8px;
+}
+.arsenal-level strong{color:var(--purple)}
+.arsenal-meter{
+height:8px;
+overflow:hidden;
+border-radius:10px;
+background:var(--lav);
+}
+.arsenal-meter span{
+display:block;
+width:var(--level);
+height:100%;
+border-radius:inherit;
+background:linear-gradient(90deg,var(--purple),var(--pink));
+}
+.research{
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:35px;
+padding:45px;
+align-items:center;
+background:linear-gradient(145deg,var(--blue),var(--lav));
+border-radius:30px;
+border:1px solid var(--line);
+}
+.research h3{font-size:clamp(29px,3.5vw,39px);margin:15px 0}
+.research .tag{background:var(--card)}
+.network{width:100%;max-width:320px;margin:auto}
+.node{
+animation:pulse 3s infinite;
+transform-box:fill-box;
+transform-origin:center;
+}
+@keyframes pulse{50%{opacity:.5;transform:scale(1.2)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{
+border:1px solid var(--line);
+background:var(--card);
+border-radius:30px;
+padding:9px 18px;
+font-size:13px;
+color:var(--muted)
+}
+.filter.active,.filter:hover{
+background:var(--purple);color:var(--bg);border-color:var(--purple)
+}
+.project{display:flex;flex-direction:column;overflow:hidden}
+.cover{
+height:175px;position:relative;
+display:grid;place-items:center;
+}
+.cover-icon{font-size:64px;transition:.4s}
+.project:hover .cover-icon{transform:rotate(-8deg) scale(1.15)}
+.number{
+position:absolute;top:15px;left:20px;
+font:italic 19px var(--serif);color:var(--muted)
+}
+.category{
+position:absolute;bottom:13px;right:17px;
+font-size:10px;letter-spacing:1.3px;text-transform:uppercase;
+font-weight:600;
+}
+.project-body{display:flex;flex-direction:column;flex:1;padding:23px}
+.project h3{font-size:25px;margin:13px 0}
+.project p{font-size:14px}
+.project .tags{margin-bottom:15px}
+.badge{
+background:var(--cream);
+color:var(--gold);
+border-radius:25px;
+padding:5px 11px;
+align-self:flex-start;
+font-size:11px;font-weight:600;
+}
+.project-link{
+background:none;border:0;
+color:var(--purple);font-size:14px;font-weight:600;
+align-self:flex-start;
+padding:10px 0;margin-top:auto
+}
+.project-link:hover{transform:translateX(5px)}
+.timeline{max-width:880px;margin:40px auto 0;position:relative}
+.timeline:before{
+content:"";position:absolute;left:22px;top:20px;bottom:15px;
+width:1px;background:linear-gradient(var(--purple),var(--pink),var(--line))
+}
+.entry{position:relative;padding-left:65px;margin-bottom:27px}
+.entry-icon{
+position:absolute;top:0;left:0;
+display:grid;place-items:center;
+width:45px;height:45px;border-radius:50%;
+background:var(--lav);border:1px solid var(--line);font-size:22px;
+}
+.entry-card{padding:30px;transition:.3s}
+.entry-card:hover{transform:translateX(5px)}
+.entry-card h3{font-size:27px;margin:10px 0}
+.entry-card p{font-size:15px}
+.university{color:var(--ink);font-weight:600}
+.achievement{padding:30px}
+.achievement h3{font-size:25px}
+.achievement p{font-size:14px}
+.terminal{
+max-width:870px;margin:auto;
+background:#261f34;
+color:#f6edff;
+border:1px solid #4a3b5f;
+border-radius:22px;overflow:hidden;
+box-shadow:0 20px 55px #24182e25;
+font:14px/1.85 Consolas,Monaco,monospace;
+}
+.terminal-bar{
+background:#392e4a;
+display:flex;align-items:center;gap:7px;padding:15px 20px;
+}
+.terminal-bar i{width:11px;height:11px;background:#f0a5b1;border-radius:50%}
+.terminal-bar i:nth-child(2){background:#edcd89}
+.terminal-bar i:nth-child(3){background:#8bc7a8}
+.terminal-bar span{margin-left:10px;font-size:12px;color:#d5c4e4}
+.terminal-content{padding:26px}
+#output{
+min-height:135px;max-height:330px;overflow:auto;
+white-space:pre-wrap;overflow-wrap:anywhere;
+}
+#output div{margin-bottom:12px}
+.command{color:#f2b9d7}
+.prompt{display:flex;align-items:center;gap:10px;color:#d2afef}
+.prompt input{
+background:transparent;border:0;
+min-width:0;flex:1;color:white;font:inherit;
+}
+.commands{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+.commands button{
+background:#3b304e;border:1px solid #5b496e;
+border-radius:7px;color:#e6d6f1;padding:7px 12px;font:12px monospace
+}
+.commands button:hover{background:#59466d}
+.contact{
+padding:60px 30px;text-align:center;
+background:linear-gradient(145deg,var(--lav),var(--rose));
+border:1px solid var(--line);border-radius:32px;
+}
+.envelope{display:inline-block;font-size:58px;animation:float 3s infinite}
+.contact h2{font-size:clamp(36px,5vw,55px);margin:15px 0}
+.contact>p{max-width:640px;margin:15px auto}
+.contact-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;max-width:810px;margin:35px auto;
+}
+.contact-item{
+display:flex;align-items:center;gap:16px;text-align:left;
+background:var(--card);border:1px solid var(--line);
+border-radius:20px;padding:20px;overflow-wrap:anywhere;
+}
+.contact-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.contact-item>span{font-size:29px}
+.contact-item small{display:block;color:var(--muted);font-size:12px}
+.contact-item strong{font-weight:600;font-size:14px;color:var(--purple)}
+.contact .buttons{justify-content:center}
+#copyStatus{font-size:13px;min-height:22px;color:var(--purple)}
+.email-bottom{
+display:inline-block;font:italic clamp(19px,3.5vw,29px) var(--serif);
+color:var(--purple);overflow-wrap:anywhere;
+}
+.email-bottom:hover{text-decoration:underline}
+footer{
+padding:35px 20px 45px;
+border-top:1px solid var(--line);text-align:center;
+}
+footer p{font-size:13px;margin:8px 0}
+footer .signature{margin:12px 0}
+#top{
+position:fixed;bottom:24px;right:24px;
+width:49px;height:49px;border-radius:50%;
+background:var(--card);border:1px solid var(--line);
+box-shadow:var(--shadow);z-index:80;font-size:22px;
+opacity:0;visibility:hidden;
+}
+#top.show{opacity:1;visibility:visible}
+#top:hover{transform:translateY(-5px)}
+.spark{
+position:fixed;z-index:2000;pointer-events:none;
+animation:spark .85s ease-out forwards;
+}
+@keyframes spark{
+from{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+to{opacity:0;transform:translate(var(--x),var(--y)) rotate(100deg) scale(1.4)}
+}
+.confetti{
+position:fixed;top:-15px;width:8px;height:14px;
+pointer-events:none;z-index:1999;
+animation:fall 3s ease-in forwards;
+}
+@keyframes fall{
+to{transform:translate(var(--drift),110vh) rotate(690deg);opacity:0}
+}
+dialog{
+width:min(720px,93vw);max-height:88vh;
+background:var(--card);color:var(--ink);
+border:1px solid var(--line);border-radius:27px;
+box-shadow:0 30px 100px #130a2f44;
+padding:0;overflow:auto;
+}
+dialog::backdrop{background:#24183880;backdrop-filter:blur(5px)}
+dialog[open]{animation:appear .3s}
+.modal-inner{padding:35px}
+.modal-inner h2{font-size:clamp(27px,4vw,37px);margin:18px 35px 20px 0}
+.modal-inner h3{font-size:23px;margin:24px 0 10px}
+.modal-inner p,.modal-inner li{font-size:15px}
+.modal-inner ul{padding-left:22px}
+.close{float:right;position:sticky;top:12px}
+.scope{background:var(--lav);padding:17px;border-radius:15px;font-size:14px;margin:20px 0}
+body.lock{overflow:hidden}
+@keyframes appear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:none}
+}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal.visible{opacity:1;transform:none}
+@media(max-width:1000px){
+.links{gap:13px}
+.links a{font-size:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arsenal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero h1{font-size:68px}
+.float-label{font-size:11px;padding:9px 12px}
+.about{gap:32px}
+}
+@media(max-width:850px){
+#menu{display:grid}
+.links{
+display:none;position:absolute;top:75px;left:0;right:0;
+background:var(--card);border-bottom:1px solid var(--line);
+padding:23px 30px;flex-direction:column;
+align-items:flex-start;gap:17px;box-shadow:var(--shadow)
+}
+.links.open{display:flex;animation:appear .3s}
+.links a{font-size:15px}
+.hero{grid-template-columns:1fr;text-align:center;padding:125px 0 55px}
+.lead{margin:auto}
+.buttons,.hero-contact{justify-content:center}
+.art{max-width:440px;width:100%;min-height:420px;margin:auto}
+.arch{max-width:295px}
+.stats{grid-template-columns:repeat(2,1fr);gap:20px}
+.stat:nth-child(2){border:none}
+.about{grid-template-columns:1fr;gap:45px}
+.research{grid-template-columns:1fr}
+.network{order:-1;max-width:220px}
+.research .buttons{justify-content:flex-start}
+}
+@media(max-width:600px){
+.wrap{padding:0 19px}
+section{padding:58px 0}
+.hero h1{font-size:clamp(49px,13vw,66px);letter-spacing:-2px}
+.role{font-size:21px;min-height:65px}
+.lead{font-size:15px}
+.art{min-height:355px}
+.arch{width:245px}
+.float-label{padding:8px 10px;font-size:10px}
+.grid,.contact-grid{grid-template-columns:1fr}
+.arsenal-grid{grid-template-columns:1fr}
+.title{font-size:37px}
+.note{padding:25px;transform:none}
+.note-row{font-size:13px}
+.stat strong{font-size:35px}
+.stat small{font-size:11px}
+.research{padding:26px}
+.research h3{font-size:28px}
+.project-body{padding:22px}
+.entry{padding-left:45px}
+.entry-icon{width:34px;height:34px;font-size:16px}
+.timeline:before{left:17px}
+.entry-card{padding:20px}
+.entry-card h3{font-size:23px}
+.contact{padding:40px 15px}
+.contact-item{padding:16px;gap:12px}
+.contact-item strong{font-size:13px}
+.terminal-content{padding:18px}
+.terminal{font-size:12px}
+.modal-inner{padding:24px}
+.logo{font-size:26px}
+.btn{padding:12px 17px;font-size:13px}
+#top{bottom:15px;right:15px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;transition:none!important;
+scroll-behavior:auto!important
+}
+#splash{display:none}
+.js .reveal{opacity:1;transform:none}
+}
+@media print{
+header,#splash,#top,.terminal,.filters,.arsenal-filters,.buttons,.butterfly,.divider,
+.project-link,.float-label,.art,.spark,.confetti,dialog{display:none!important}
+body{background:white;color:black}
+section{padding:20px 0}
+.hero{display:block;min-height:auto;padding:25px 0}
+.card,.research,.contact,.note{box-shadow:none;break-inside:avoid}
+.project[hidden]{display:flex!important}
+.arsenal-item[hidden]{display:block!important}
+.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+<div>
+<div style="font-size: thirtypx">✧ ♡ ✧</div>
+<strong>Nruthika</strong>
+<div class="loading"></div>
+<p>ARTIFICIAL INTELLIGENCE</p>
+</div>
+</div>
+
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="logo" href="#home">Nruthika <span>♡</span></a>
+<div class="links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#research">Research</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="tools">
+<button class="round" id="theme" aria-label="Toggle dark mode">☾</button>
+<button class="round" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+</div>
+</nav>
+<div id="progress"></div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero" id="home">
+<div>
+<div class="pill"><span class="dot"></span> Open to new opportunities</div>
+<h1>Hello, I'm<br><button class="name" id="celebrate">Nruthika</button></h1>
+<div class="role"><span id="role">AI &amp; Machine Learning Graduate</span><span class="cursor"> |</span></div>
+<p class="lead">
+I explore the intersection of artificial intelligence, human creativity and real-world problem solving.
+My interests range from responsible AI and machine learning to computer vision and intelligent systems.
+</p>
+<p style="font-size:14px">📍 London, United Kingdom</p>
+<div class="buttons">
+<a class="btn" href="#projects">Explore my work ↗</a>
+<a class="btn outline" href="#contact">Let's connect ♡</a>
+</div>
+<div class="hero-contact">
+<a href="https://www.linkedin.com/in/nruthika-k" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a href="https://github.com/nruthika27" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="mailto:nruthika.123@gmail.com">Email ↗</a>
+</div>
+</div>
+
+<div class="art" aria-label="Decorative floral monogram">
+<div class="arch">
+<svg viewBox="0 0 340 420" aria-hidden="true">
+<g fill="none" stroke="#aa85b8" stroke-width="1.3" opacity=".7">
+<ellipse cx="170" cy="188" rx="116" ry="135"/>
+<ellipse cx="170" cy="188" rx="124" ry="143" stroke-dasharray="2 8"/>
+<path d="M30 385 Q115 345 76 216"/>
+<path d="M310 385 Q230 322 265 225"/>
+</g>
+<g fill="#91ad94" opacity=".8">
+<ellipse cx="66" cy="328" rx="12" ry="30" transform="rotate(-35 66 328)"/>
+<ellipse cx="85" cy="290" rx="11" ry="26" transform="rotate(30 85 290)"/>
+<ellipse cx="263" cy="322" rx="12" ry="30" transform="rotate(35 263 322)"/>
+<ellipse cx="252" cy="285" rx="10" ry="24" transform="rotate(-30 252 285)"/>
+</g>
+<g fill="#df9db8">
+<circle cx="70" cy="242" r="13"/>
+<circle cx="86" cy="232" r="13"/>
+<circle cx="97" cy="247" r="13"/>
+<circle cx="84" cy="259" r="13"/>
+<circle cx="265" cy="240" r="14"/>
+<circle cx="280" cy="228" r="14"/>
+<circle cx="292" cy="246" r="14"/>
+<circle cx="277" cy="258" r="14"/>
+</g>
+<g fill="#c89c5e">
+<circle cx="84" cy="246" r="7"/>
+<circle cx="278" cy="243" r="7"/>
+</g>
+<text x="165" y="239" text-anchor="middle" class="monogram">N</text>
+<text x="170" y="110" text-anchor="middle" fill="#b08b53" font-size="30">✧</text>
+<text x="170" y="320" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="14" letter-spacing="4">NRUTHIKA</text>
+<text x="170" y="352" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2">AI • ML • CREATE</text>
+</svg>
+</div>
+<div class="float-label fl1">🧠 Artificial Intelligence</div>
+<div class="float-label fl2">💻 Machine Learning</div>
+<div class="float-label fl3">⚖️ Responsible AI</div>
+<span class="butterfly b1" aria-hidden="true">🦋</span>
+<span class="butterfly b2" aria-hidden="true">🌸</span>
+</div>
+</section>
+
+<div class="stats card reveal">
+<div class="stat"><strong>08</strong><small>Technical projects</small></div>
+<div class="stat"><strong>15</strong><small>Technical skills</small></div>
+<div class="stat"><strong>01</strong><small>Featured research study</small></div>
+<div class="stat"><strong>∞</strong><small>Curiosity &amp; learning</small></div>
+</div>
+
+<section id="about" class="reveal">
+<div class="about">
+<div>
+<div class="eyebrow">01 / A little introduction</div>
+<h2 class="title">The person behind<br><em>the projects.</em></h2>
+<p>
+I'm Nruthika, an Artificial Intelligence graduate based in London.
+I'm passionate about understanding how intelligent systems can solve practical problems while remaining responsible, transparent and accessible.
+</p>
+<p>
+My academic journey has introduced me to machine learning, generative AI, computer vision, data analytics, cybersecurity and the Internet of Things.
+</p>
+<p>
+Through research and hands-on projects, I enjoy exploring new ideas, analysing data and turning complex technical concepts into meaningful solutions.
+</p>
+<div class="quote">
+“Technology becomes meaningful when it makes a positive difference to people's lives.”
+</div>
+<a class="btn outline" href="#education">My academic journey →</a>
+</div>
+<aside class="note">
+<div class="tape"></div>
+<h3>A little about me ♡</h3>
+<div class="note-row"><span>Name</span><b>Nruthika</b></div>
+<div class="note-row"><span>Based in</span><b>London, UK</b></div>
+<div class="note-row"><span>Field</span><b>Artificial Intelligence</b></div>
+<div class="note-row"><span>Interests</span><b>AI, ML &amp; Research</b></div>
+<div class="note-row"><span>Favourite language</span><b>Python</b></div>
+<div class="note-row"><span>Focus</span><b>Ethical &amp; practical AI</b></div>
+<div class="note-row"><span>Currently</span><b>Exploring opportunities</b></div>
+<div class="signature">With curiosity, Nruthika ♡</div>
+</aside>
+</div>
+</section>
+
+<div class="divider" aria-hidden="true">✧ ♡ ✧</div>
+
+<section id="skills" class="reveal">
+<div class="center">
+<div class="eyebrow">02 / My technical toolkit</div>
+<h2 class="title">Technical <em>Arsenal.</em></h2>
+<p class="intro">A practical toolkit spanning programming, machine learning, computer vision, data and software development.</p>
+</div>
+
+<div class="grid">
+<article class="skill card"><div class="icon lav">🐍</div><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">SQL</span></div><p>Programming, data handling and problem solving.</p></article>
+<article class="skill card"><div class="icon blue">🧠</div><h3>AI &amp; Machine Learning</h3><div class="tags"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Keras</span><span class="tag">Scikit-learn</span><span class="tag">Deep Learning</span><span class="tag">NLP</span></div><p>Machine learning workflows, model development and evaluation.</p></article>
+<article class="skill card"><div class="icon rose">👁️</div><h3>Computer Vision</h3><div class="tags"><span class="tag">OpenCV</span><span class="tag">CNNs</span><span class="tag">Image Processing</span><span class="tag">Generative AI</span></div><p>Image analysis, visual learning and computer vision research.</p></article>
+<article class="skill card"><div class="icon sage">📊</div><h3>Data &amp; Applications</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Pandas</span><span class="tag">Excel</span><span class="tag">Streamlit</span></div><p>Data analysis, visualisation and interactive applications.</p></article>
+<article class="skill card"><div class="icon cream">💻</div><h3>Development Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">HTML</span><span class="tag">CSS</span></div><p>Version control and web technologies for building projects.</p></article>
+<article class="skill card"><div class="icon lav">📡</div><h3>IoT &amp; Edge AI</h3><div class="tags"><span class="tag">ESP32-S3</span><span class="tag">TinyML</span><span class="tag">Arduino</span><span class="tag">Node-RED</span></div><p>Embedded systems, connected devices and edge intelligence.</p></article>
+</div>
+</section>
+
+<section id="research" class="reveal">
+<div class="center">
+<div class="eyebrow">03 / Academic exploration</div>
+<h2 class="title">Featured <em>research.</em></h2>
+</div>
+<div class="research">
+<div>
+<div class="eyebrow">Generative AI • Computer Vision</div>
+<h3>Generative Data Augmentation for Robust CNN Shoplifting Detection</h3>
+<p>
+An academic investigation into how generative data augmentation could support convolutional neural networks in identifying relevant patterns in retail imagery.
+</p>
+<p>
+The research considers dataset diversity, model generalisation, false positives and the ethical implications of automated monitoring.
+</p>
+<div class="tags">
+<span class="tag">Generative AI</span>
+<span class="tag">CNN</span>
+<span class="tag">Deep Learning</span>
+<span class="tag">Computer Vision</span>
+</div>
+<div class="buttons">
+<button class="btn" data-project="1">Explore research ↗</button>
+</div>
+</div>
+<svg class="network" viewBox="0 0 300 300" aria-label="Illustration of a neural network">
+<circle cx="150" cy="150" r="136" fill="none" stroke="#b190c4" stroke-dasharray="4 8"/>
+<circle cx="150" cy="150" r="118" fill="none" stroke="#b190c4" opacity=".4"/>
+<g stroke="#a886ba" stroke-width="1.5" opacity=".8">
+<path d="M55 80L120 55L190 90L250 150"/>
+<path d="M55 80L120 150L190 210L250 150"/>
+<path d="M55 150L120 55L190 210"/>
+<path d="M55 150L120 150L190 90"/>
+<path d="M55 220L120 245L190 210"/>
+<path d="M55 220L120 150"/>
+<path d="M120 245L190 90"/>
+</g>
+<g fill="#b18bc8">
+<circle class="node" cx="55" cy="80" r="11"/>
+<circle class="node" cx="55" cy="150" r="11"/>
+<circle class="node" cx="55" cy="220" r="11"/>
+</g>
+<g fill="#d996b5">
+<circle class="node" cx="120" cy="55" r="13"/>
+<circle class="node" cx="120" cy="150" r="13"/>
+<circle class="node" cx="120" cy="245" r="13"/>
+</g>
+<g fill="#91adbd">
+<circle class="node" cx="190" cy="90" r="15"/>
+<circle class="node" cx="190" cy="210" r="15"/>
+</g>
+<circle class="node" cx="250" cy="150" r="19" fill="#d6af70"/>
+<text x="250" y="155" text-anchor="middle" fill="#382f42" font-size="14">AI</text>
+</svg>
+</div>
+</section>
+
+<div class="divider" aria-hidden="true">✧ ♡ ✧</div>
+
+<section id="projects" class="reveal">
+<div class="center">
+<div class="eyebrow">04 / Explore my work</div>
+<h2 class="title">My favourite <em>projects.</em></h2>
+<p class="intro">Selected projects bringing together research, intelligent systems and practical problem solving. Select a project to discover more.</p>
+</div>
+<div class="filters" aria-label="Filter projects">
+<button class="filter active" data-filter="all" aria-pressed="true">All projects · 8</button>
+<button class="filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+<button class="filter" data-filter="vision" aria-pressed="false">Computer Vision</button>
+<button class="filter" data-filter="iot" aria-pressed="false">IoT</button>
+<button class="filter" data-filter="security" aria-pressed="false">Cybersecurity</button>
+<button class="filter" data-filter="ethics" aria-pressed="false">Responsible AI</button>
+</div>
+<div class="grid" id="projectGrid"></div>
+<div class="center" style="margin-top:35px">
+<a class="btn outline" href="https://github.com/nruthika27" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
+</div>
+</section>
+
+<section id="education" class="reveal">
+<div class="center">
+<div class="eyebrow">05 / Learning &amp; growth</div>
+<h2 class="title">My academic <em>journey.</em></h2>
+<p class="intro">Building a foundation in technology and developing a deeper understanding of intelligent systems.</p>
+</div>
+<div class="timeline">
+<div class="entry">
+<div class="entry-icon">🎓</div>
+<article class="entry-card card">
+<div class="eyebrow">Postgraduate education</div>
+<h3>MSc Artificial Intelligence with Advanced Practice</h3>
+<p class="university">Northumbria University · United Kingdom</p>
+<p>
+Completed with Merit. Studied artificial intelligence, machine learning, computer vision, intelligent systems and applied research.
+</p>
+<div class="tags">
+<span class="tag">Artificial Intelligence</span>
+<span class="tag">Machine Learning</span>
+<span class="tag">Advanced Practice</span>
+<span class="tag">Research</span>
+<span class="tag">Merit</span>
+</div>
+</article>
+</div>
+<div class="entry">
+<div class="entry-icon">📚</div>
+<article class="entry-card card">
+<div class="eyebrow">Undergraduate education</div>
+<h3>BTech Computer Science and Engineering (AI &amp; ML)</h3>
+<p class="university">Vignan Institute of Technology for Women · Hyderabad, India</p>
+<p>
+Completed in June 2024. Built a foundation in computer science, programming, analytical thinking and artificial intelligence.
+</p>
+<div class="tags">
+<span class="tag">Programming</span>
+<span class="tag">Problem Solving</span>
+<span class="tag">Technology</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<div class="divider" aria-hidden="true">✧ ♡ ✧</div>
+
+<section id="achievements" class="reveal">
+<div class="center">
+<div class="eyebrow">06 / Beyond the classroom</div>
+<h2 class="title">Achievements &amp; <em>learning.</em></h2>
+<p class="intro">Developing my technical knowledge through research, practical projects and continuous learning.</p>
+</div>
+<div class="grid">
+<article class="achievement card">
+<div class="icon cream">🏅</div>
+<h3>Certifications &amp; Professional Learning</h3>
+<p>Continuing to develop my knowledge of artificial intelligence, data analytics and emerging technologies.</p>
+<a class="project-link" href="https://www.linkedin.com/in/nruthika-k" target="_blank" rel="noopener noreferrer">View LinkedIn profile ↗</a>
+</article>
+<article class="achievement card">
+<div class="icon rose">💡</div>
+<h3>Hackathon Participation</h3>
+<p>Exploring collaborative problem solving, creative thinking and the application of technology to practical challenges.</p>
+</article>
+<article class="achievement card">
+<div class="icon lav">🔬</div>
+<h3>Academic Research</h3>
+<p>Investigating the potential of generative data augmentation in computer vision and convolutional neural networks.</p>
+<a class="project-link" href="#research">Explore my research →</a>
+</article>
+</div>
+</section>
+
+<section id="terminal" class="reveal">
+<div class="center">
+<div class="eyebrow">07 / A little interactive surprise</div>
+<h2 class="title">Meet me through <em>code.</em></h2>
+<p class="intro">Explore my portfolio through a playful interactive terminal. Type a command or select one below.</p>
+</div>
+<div class="terminal">
+<div class="terminal-bar">
+<i></i><i></i><i></i>
+<span>nruthika@portfolio — interactive profile</span>
+</div>
+<div class="terminal-content">
+<div id="output" aria-live="polite"></div>
+<form class="prompt" id="terminalForm">
+<label for="command">nruthika ~$</label>
+<input id="command" type="text" autocomplete="off" spellcheck="false" placeholder="Type help..." maxlength="80">
+</form>
+<div class="commands" id="commands">
+<button type="button">help</button>
+<button type="button">about</button>
+<button type="button">skills</button>
+<button type="button">projects</button>
+<button type="button">education</button>
+<button type="button">contact</button>
+<button type="button">surprise</button>
+<button type="button">clear</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="contact">
+<div class="envelope" aria-hidden="true">💌</div>
+<div class="eyebrow">08 / Get in touch</div>
+<h2>Let's <em>connect.</em></h2>
+<p>
+Have an exciting opportunity, an interesting project or simply want to say hello?
+I'd love to hear from you.
+</p>
+<p>📍 London, United Kingdom</p>
+
+<div class="contact-grid">
+<a class="contact-item" href="mailto:nruthika.123@gmail.com">
+<span>✉️</span>
+<div><small>Email address</small><strong>nruthika.123@gmail.com</strong></div>
+</a>
+<a class="contact-item" href="https://www.linkedin.com/in/nruthika-k" target="_blank" rel="noopener noreferrer">
+<span>💼</span>
+<div><small>LinkedIn</small><strong>linkedin.com/in/nruthika-k ↗</strong></div>
+</a>
+<a class="contact-item" href="https://github.com/nruthika27" target="_blank" rel="noopener noreferrer">
+<span>💻</span>
+<div><small>GitHub</small><strong>github.com/nruthika27 ↗</strong></div>
+</a>
+</div>
+
+<div class="buttons">
+<a class="btn" href="mailto:nruthika.123@gmail.com?subject=Opportunity%20or%20Collaboration">✉ Send me an email</a>
+<button class="btn outline" id="copyEmail">Copy email address</button>
+<a class="btn outline" href="https://www.linkedin.com/in/nruthika-k" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+<div id="copyStatus" role="status"></div>
+<a class="email-bottom" href="mailto:nruthika.123@gmail.com">nruthika.123@gmail.com</a>
+<p style="font-size:13px">Thank you for visiting my little corner of the internet. ♡</p>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="divider" aria-hidden="true">✧ ♡ ✧</div>
+<div class="signature">Nruthika</div>
+<p>Artificial Intelligence · Machine Learning · Responsible AI</p>
+<p>Made with love, curiosity &amp; a little bit of AI. ♡</p>
+<p>London, United Kingdom</p>
+<p><a href="mailto:nruthika.123@gmail.com">nruthika.123@gmail.com</a></p>
+<p>© <span id="year">2026</span> Nruthika. All rights reserved.</p>
+<a href="#home" style="font-size:13px;color:var(--purple)">Back to the beginning ↑</a>
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<dialog id="projectDialog" aria-labelledby="modalTitle">
+<div class="modal-inner">
+<button class="round close" id="closeModal" aria-label="Close project details">×</button>
+<div id="modalContent"></div>
+</div>
+</dialog>
+
+<script>
+const projects=[
+{
+title:"FairSight-AI",
+subtitle:"AI Fairness Audit Dashboard",
+icon:"⚖️",
+color:"lav",
+category:"Responsible AI",
+badge:"Featured project",
+groups:["ai","ethics"],
+tags:["Python","AI Fairness","Bias Analysis"],
+summary:"A dashboard project exploring fairness, transparency and potential bias in machine learning models.",
+objective:"Make fairness-related model behaviour easier to understand and communicate through a visual dashboard.",
+details:[
+"Explore differences in model outcomes across relevant groups.",
+"Present fairness-related information through visual summaries.",
+"Encourage transparent discussion of model behaviour and limitations.",
+"Consider accountability and ethical AI development."
+],
+scope:"A responsible AI project focused on model assessment and interpretation. Fairness conclusions depend on the dataset, context and evaluation criteria."
+},
+{
+title:"Generative Data Augmentation",
+subtitle:"Robust CNN Shoplifting Detection",
+icon:"🔬",
+color:"blue",
+category:"AI Research",
+badge:"Academic research",
+groups:["ai","vision","ethics"],
+tags:["Generative AI","CNN","Computer Vision"],
+summary:"Research exploring generative augmentation and the robustness of convolutional neural networks in retail imagery.",
+objective:"Investigate whether synthetic training data could support more robust visual classification under varied conditions.",
+details:[
+"Explore dataset diversity and representation.",
+"Consider the role of generative augmentation in image classification.",
+"Examine CNN-based learning and generalisation.",
+"Consider false positives, privacy and responsible interpretation."
+],
+scope:"Research topic only. No numerical performance improvements or deployment claims are presented. Automated predictions should not be treated as proof of wrongdoing."
+},
+{
+title:"AI-Based Cyber Threat Detection Agent",
+subtitle:"Intelligent security monitoring",
+icon:"🛡️",
+color:"sage",
+category:"Cybersecurity",
+badge:"AI & security",
+groups:["ai","security"],
+tags:["Machine Learning","Monitoring","Anomaly Detection"],
+summary:"An intelligent monitoring project exploring the identification of unusual digital activity.",
+objective:"Explore how data-driven analysis can support defensive monitoring and help prioritise unusual activity for review.",
+details:[
+"Examine patterns in security-related data.",
+"Explore anomaly classification concepts.",
+"Consider alert presentation and human review.",
+"Evaluate the importance of reducing false alarms."
+],
+scope:"A defensive academic project. The focus is on monitoring and interpretation rather than offensive security activity."
+},
+{
+title:"Smart Energy Management System",
+subtitle:"Int
